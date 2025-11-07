@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Note | Simple Notes</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(12deg, #00ff0a, #ffffff);
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: max-content;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btns {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 215px;
+        gap: 13px;
+    }
+
+    .btn {
+        background-color: #6af86a;
+        padding: 12px 24px;
+        margin-top: 12px;
+        border-radius: 18px;
+    }
+
+    .btn:hover {
+        background-color: #3f943f;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        transition: color 0.3s ease;
+    }
+
+    .btn1 {
+        background-color: #ef4949;
+    }
+
+    .btn1:hover {
+        background-color: #882a2a;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        transition: color 0.3s ease;
+    }
+
+    .logo p {
+        font-size: 9px;
+    }
+</style>
+
+<body>
+    <div class="header">
+        <div class="logo" style="font-family: monospace; margin-left: 20px; cursor:pointer" onclick="window.location.href='/'">
+            <h1 style="font-family: monospace;">QuickNote</h1>
+            <p>Write and Download Notes Instantly</p>
+        </div>
+        <div class="btns">
+            <div class="btn btn1" onclick="window.location.href='/'">Go Back</div>
+            <div class="btn" onclick="downloadFile()">Save</div>
+        </div>
+    </div>
+    <div class="container">
+        <input type="text" name="title" id="title" placeholder="✏️Title" style="
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    height: 35px;
+    width: 99vw;
+    margin-top: 12px;
+    align-self: baseline;
+    margin-left: 6px;
+">
+        <br>
+        <textarea name="content" id="content" cols="30" rows="10" placeholder="Content" style="width: 99vw;
+    height: 80vh;
+    border: none;
+    border-radius: 27px;
+    text-align: left;
+    margin-left: 5px;
+    padding: 11px;
+" id="content"></textarea>
+    </div>
+
+</body>
+
+<script>
+    function downloadFile() {
+        const input1Value = document.getElementById('title').value;
+        const input2Value = document.getElementById('content').value;
+
+        // Sanitize the filename to remove invalid characters
+        const sanitizedFileName = input1Value.replace(/[^a-z0-9_.-]/gi, '_');
+        const fileName = `${sanitizedFileName}.txt`;
+
+        const blob = new Blob([input2Value], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url); // Clean up the object URL
+    }
+</script>
+
+</html>
